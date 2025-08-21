@@ -3,15 +3,15 @@ Welcome to the rails_sample_app wiki!
 graph TD
     A[ZenUnivAPITestsController#reset_school_chapter_progress] --> B{是否为开启模拟的开发环境?}
 
-    B -->|是 (Yes)| C[创建模拟章节数据<br/>create_mock_chapter_with_sections]
-    B -->|否 (No)| D[获取真实章节数据<br/>fetch_chapter method]
+    B --> "是 (Yes)" C[创建模拟章节数据<br/>create_mock_chapter_with_sections]
+    B --> "否 (No)" D[获取真实章节数据<br/>fetch_chapter method]
 
     D --> E[ServiceV3::Chapter.new.get]
 
     E --> F{根据 chapter_id 决定服务<br/>determine_query_microservice}
 
-    F -->|chapter_id >= 50000<br/>:dentaku| G[进入 Dentaku 路径<br/>get_zen_univ method]
-    F -->|chapter_id < 50000<br/>:soroban| H[进入 Soroban 路径]
+    F --> "chapter_id >= 50000<br/>:dentaku" G[进入 Dentaku 路径<br/>get_zen_univ method]
+    F --> "chapter_id < 50000<br/>:soroban" H[进入 Soroban 路径]
 
     G --> I[get_dentaku_chapter_response]
     I --> J[Dentaku::ClientHelper.new]
