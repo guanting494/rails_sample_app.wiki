@@ -1,3 +1,4 @@
+```mermaid
 graph TD
     A[ZenUnivAPITestsController#reset_school_chapter_progress] --> B{是否为开启模拟的开发环境?}
 
@@ -44,3 +45,4 @@ graph TD
     style R fill:#e8f5e8
     style X fill:#fce4ec
     style Y fill:#fce4ec
+```
